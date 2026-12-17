@@ -1,8 +1,10 @@
-import psycopg
 import os
+import psycopg
 from dotenv import load_dotenv
 
 load_dotenv()
+
+
 def get_connection():
     return psycopg.connect(
         host=os.getenv("DB_HOST"),
@@ -11,3 +13,10 @@ def get_connection():
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD")
     )
+def insert_telemetry(device_id, temperature, humidity):
+    connection = get_connection()
+    cursor = connection.cursor() 
+    query = "INSERT INTO telemetry(device_id, temperature, humidity) VALUES (%s, %s, %s);"
+    cursor.execute(query, (device_id, temperature, humidity))
+    
+
