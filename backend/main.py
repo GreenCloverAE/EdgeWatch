@@ -1,9 +1,11 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
+from database import insert_telemetry
 
 app = FastAPI()
 
-# class Telemery manages device_id, temperature, and humidity. Will keep track of the variables
+# class Telemery defines device_id, temperature, and humidity.similar to structure in C.
+
 class Telemetry(BaseModel): 
     device_id: str
     temperature: float
@@ -17,4 +19,5 @@ def root():
 # connect to FastAPI 
 @app.post("/telemetry")
 def receive_telemetry(data: Telemetry):
+    insert_telemetry(data.device_id, data.temperature, data.humidity)
     return data
