@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from pydantic import BaseModel
+from pydantic import BaseModel,Field
 from database import insert_telemetry
 
 app = FastAPI()
@@ -7,9 +7,9 @@ app = FastAPI()
 # class Telemery defines device_id, temperature, and humidity.similar to structure in C.
 
 class Telemetry(BaseModel): 
-    device_id: str
-    temperature: float
-    humidity: float
+    device_id: str 
+    temperature: float = Field(allow_inf_nan=False)
+    humidity: float = Field(ge=0, le=100)
 
 
 @app.get("/")
