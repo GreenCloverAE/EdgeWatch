@@ -1,6 +1,7 @@
 import os
 import psycopg
 from dotenv import load_dotenv
+from psycopg.rows import dict_row
 
 load_dotenv()
 
@@ -25,7 +26,7 @@ def insert_telemetry(device_id, temperature, humidity):
 
 def get_telemetry():
     with get_connection() as connection:
-        with connection.cursor() as cursor:
+        with connection.cursor(row_factory=dict_row) as cursor:
 
             query = "SELECT * FROM telemetry " \
                 "ORDER BY timestamp " \
