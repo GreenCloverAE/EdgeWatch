@@ -19,7 +19,6 @@ def insert_telemetry(device_id, temperature, humidity):
     with get_connection() as connection:
         with connection.cursor() as cursor:
 
-   
             query = "INSERT INTO telemetry(device_id, temperature, humidity) VALUES (%s, %s, %s);"
             cursor.execute(query, (device_id, temperature, humidity))
 
@@ -29,14 +28,8 @@ def get_telemetry():
         with connection.cursor() as cursor:
 
             query = "SELECT * FROM telemetry " \
-            "ORDER BY timestamp " \
-            "DESC LIMIT 100;"
+                "ORDER BY timestamp " \
+                "DESC LIMIT 100;"
             cursor.execute(query)
             rows = cursor.fetchall()
             return rows
-
-
-
-
-            
-
