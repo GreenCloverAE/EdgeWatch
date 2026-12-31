@@ -1,5 +1,6 @@
 from datetime import datetime
 from fastapi import FastAPI
+from fastapi import Query
 from pydantic import BaseModel, Field
 from database import insert_telemetry, get_telemetry
 
@@ -20,7 +21,6 @@ class TelemetryResponse(Telemetry):
     timestamp: datetime
 
 
-
 @app.get("/")
 def root():
     return {"message": "EdgeWatch API is running"}
@@ -33,8 +33,10 @@ def receive_telemetry(data: Telemetry):
     insert_telemetry(data.device_id, data.temperature, data.humidity)
     return data
 
-@app.get("/telemetry", response_model=list[TelemetryResponse])
-def obtain_telemetry():
-    data = get_telemetry()
-    return data
 
+@app.get("/telemetry", response_model=list[TelemetryResponse])
+def obtain_telemetry(limit: int = Query(default=100, ge=1, le=100),
+                     device_id: str |
+                     None = Query(default=None, min_length=1, max_length=50)):
+    data = get_telemetry(limit, device_id)
+    return data
